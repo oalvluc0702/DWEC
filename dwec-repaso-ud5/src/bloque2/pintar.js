@@ -81,5 +81,16 @@ export function crearTarjeta(reparacion) {
 //        No cambies el array que te pasan (puede ser el del taller). Si está vacío, la lista tiene un
 //        único <li class="vacio">No hay reparaciones</li>.
 export function pintarLista(lista, reparaciones) {
-  throw new Error("Sin hacer");
+  if (reparaciones.length === 0){
+    const vacio = document.createElement("li");
+    vacio.textContent = "No hay reparaciones";
+    vacio.className = "vacio";
+    lista.replaceChildren(vacio);
+    return;
+  }
+  const urgentesPrimero = (r) => (r.tipo === "urgente" ? 0: 1);
+  const ordenadas = [...reparaciones].sort((a,b) => urgentesPrimero(a) - urgentesPrimero (b) || a.entrada - b.entrada);
+  const fragmento = document.createDocumentFragment()
+  for (const r of ordenadas) fragmento.append(crearTarjeta(r));
+  lista.replaceChildren(fragmento);
 }
