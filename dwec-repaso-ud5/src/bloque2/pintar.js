@@ -31,7 +31,10 @@ export function crearBoton(accion, icono, texto) {
 // 🪜 ESCALERA ──────────────────────────────────────────────────────────────────
 // 🪜 1 · Un párrafo con esa clase y ese texto: crearDato("bici", "Orbea") → <p class="bici">Orbea</p>
 export function crearDato(clase, texto) {
-  throw new Error("Sin hacer");
+	const p = document.createElement("p");
+	p.className = `${clase}`;
+	p.textContent = texto;
+	return p;
 }
 
 // ✍️ TU TURNO ─────────────────────────────────────────────────────────────────
@@ -45,7 +48,30 @@ export function crearDato(clase, texto) {
 //            «lista»     → ninguno
 //        ¡Ojo! El cliente y la bici los escribe la gente en un formulario: nada de innerHTML con ellos.
 export function crearTarjeta(reparacion) {
-  throw new Error("Sin hacer");
+	const li = document.createElement("li");
+	li.classList.add("reparacion", `estado-${reparacion.estado}`);
+	if ( reparacion.tipo === "urgente"){
+		li.classList.add("urgente");
+ 	}
+	li.dataset.id = reparacion.id;
+	li.dataset.estado = reparacion.estado;
+	const h3 = document.createElement("h3");
+	h3.className = "cliente";
+	h3.textContent = reparacion.cliente
+  li.append(h3,
+    crearDato("bici",reparacion.bici),
+    crearDato("tipo",reparacion.tipo),
+    crearDato("total",`${Number(reparacion.total).toFixed(2)} €`),
+    crearDato("estado",reparacion.estado)
+  )
+
+	if (reparacion.estado === "pendiente") {
+    li.append(crearBoton("empezar", "🔧", "Empezar"));
+  } else if (reparacion.estado === "en-taller") {
+    li.append(crearBoton("terminar", "✅", "Terminar"));
+  }
+  
+  return li;
 }
 
 // ✍️ 2 · Pinta la lista desde el modelo. Cada vez que se llama, la lista queda SOLO con estas tarjetas
