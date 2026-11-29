@@ -53,9 +53,33 @@ export function errorDeHoras(horas) {
 export function conectarAlta(form, taller, alCambiar) {
   const listener = (e) =>{
     e.preventDefault();
-    const datosFormulario = leerAlta(form);
-    const fragmento = document.createDocumentFragment();
-    
+    const datos = leerAlta(form);
+
+    const errores = {
+      cliente: datos.cliente ? "" : "Escribe el nombre del cliente",
+      bici: datos.bici ? "" : "Escribe qué bici es",
+      horas: errorDeHoras(datos.horas),
+    };
+    let primerCampo = null;
+    for (const [nombre, mensaje] of Object.entries(errores)){
+      const campo = form.elements[nombre];
+      form.querySelector(`[data-error-de="${nombre}"]`).textContent = mensaje
+      if (mensaje){
+        campo.setAttribute("aria-invalid", "true")
+        primerCampo = primerCampo ?? campo;
+      } else{
+        campo.removeAttribute("aria-invalid")
+      }
+
+    }
+    if (primerCampo){
+      primerCampo.focus();
+      return;
+    }
+    const reparacionNueva = taller.nuevaReparacion(datos);
+    form.reset();
+    form.elements.cliente.focus();
+    alCambiar(reparacionNueva);
   }
   form.addEventListener("submit", listener)
 }
@@ -67,5 +91,23 @@ export function conectarAlta(form, taller, alCambiar) {
 //                   si está bien, la celda vuelve a ser texto con las horas nuevas («2.5 h») y alGuardar(2.5);
 //          - Escape: la celda vuelve a ser el texto de antes («2 h») y NO se llama a alGuardar (nada cambia).
 export function editarHoras(celda, horas, alGuardar) {
-  throw new Error("Sin hacer");
+  const input = document.createElement("input");
+  input.name = "horas";
+  input.type = "number";
+  input.step = "0.5";
+  input.value = String(horas)
+  celda.replaceChildren(input);
+  input.focus();
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") celda.textContent = `${horas} h`;
+    if (e.key === "Enter"){
+     const nuevasHoras = input.value === "" ? null : Number(input.value)
+     if (errorDeHoras(nuevasHoras)){
+      input.setAttribute("aria-invalid", "true");
+      return;
+     }
+     celda.textContent = `${nuevasHoras} h`
+     alGuardar(nuevasHoras)
+    }
+  })
 }
