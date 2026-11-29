@@ -20,7 +20,8 @@ export function vigilar(boton, salida) {
 // 🪜 1 · La PRIMERA vez que se pulse el botón, llama a accion(id) con el data-id del botón como número.
 //        Las siguientes veces, nada.   <button data-id="7">  →  accion(7), una sola vez
 export function soloUnaVez(boton, accion) {
-  throw new Error("Sin hacer");
+  const id = Number(boton.dataset.id);
+  boton.addEventListener("click",() => accion(id), {once: true});
 }
 
 // 🪜 2 · En el campo de las horas (<input type="number">), con el teclado:
@@ -30,7 +31,20 @@ export function soloUnaVez(boton, accion) {
 //        - con cualquier otra tecla, nada.
 //        Si pone "2" → ArrowUp → "2.5".
 export function flechasHoras(campo) {
-  throw new Error("Sin hacer");
+  const listener = (e) =>{
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown"){
+      return;
+    }
+    e.preventDefault()
+    let horas = Number(campo.value);
+    if (e.key === "ArrowUp"){
+      horas += 0.5;
+    } else{
+      horas -= 0.5;
+    }
+    campo.value = String(Math.max(0.5, horas))
+  }
+  campo.addEventListener("keydown", listener)
 }
 
 // ✍️ TU TURNO ─────────────────────────────────────────────────────────────────
@@ -42,20 +56,28 @@ export function flechasHoras(campo) {
 //        desconectar(): a partir de ahí, los clics ya no suman.
 //        Cuidado con `this` dentro del listener, y con qué función le das a removeEventListener.
 export class MarcadorHoras {
+  #horas = 0;
+  #boton;
+  #salida;
+  #alPulsar;
   constructor(boton, salida) {
-    throw new Error("Sin hacer");
+    this.#boton = boton;
+    this.#salida = salida
+    this.#alPulsar = () => this.sumar(Number(boton.dataset.paso));
+    boton.addEventListener("click", this.#alPulsar)
   }
 
   sumar(paso) {
-    throw new Error("Sin hacer");
+    this.#horas += paso;
+    this.#salida.textContent = `${this.#horas} h`;
   }
 
   get horas() {
-    throw new Error("Sin hacer");
+    return this.#horas
   }
 
   desconectar() {
-    throw new Error("Sin hacer");
+    this.#boton.removeEventListener("click", this.#alPulsar)
   }
 }
 
@@ -65,5 +87,10 @@ export class MarcadorHoras {
 //        - «Escape» → acciones.cerrar(), esté donde esté el foco (también dentro de un campo).
 //        Devuelve una función que quita los atajos.
 export function atajos(raiz, acciones) {
-  throw new Error("Sin hacer");
+  function alTeclear(e){
+    if (e.key === "Escape") acciones.cerrar();
+    if (e.key === "n" && !e.ctrlKey && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA" ) acciones.nueva();
+  }
+  raiz.addEventListener("keydown", alTeclear);
+  return () => raiz.removeEventListener("keydown", alTeclear);
 }
