@@ -33,7 +33,9 @@ export function leerAlta(form) {
 //        - null → "Indica las horas"
 //        - NaN, menos de 0.5, más de 40 o que no vaya de media en media (2.3) → "Entre 0,5 y 40 horas, de media en media"
 export function errorDeHoras(horas) {
-  throw new Error("Sin hacer");
+  if (horas === null) return "Indica las horas";
+  if (Number.isNaN(horas) || horas % 0.5 !== 0 || horas < 0.5 || horas > 40) return "Entre 0,5 y 40 horas, de media en media";
+  return "";
 }
 
 // ✍️ TU TURNO ─────────────────────────────────────────────────────────────────
@@ -49,7 +51,13 @@ export function errorDeHoras(horas) {
 //        4. Si no hay errores: taller.nuevaReparacion(datos), el formulario se vacía, el foco vuelve al cliente
 //           y se llama a alCambiar(reparacionNueva) una vez.
 export function conectarAlta(form, taller, alCambiar) {
-  throw new Error("Sin hacer");
+  const listener = (e) =>{
+    e.preventDefault();
+    const datosFormulario = leerAlta(form);
+    const fragmento = document.createDocumentFragment();
+    
+  }
+  form.addEventListener("submit", listener)
 }
 
 // ➕ OPCIONAL (para ir a por nota) · Editar las horas en el sitio. celda es un <span class="horas">2 h</span>:
