@@ -17,7 +17,7 @@ export async function estadoDe(url, fetchFn = fetch) {
 // 🪜 1 · Las opciones de fetch para ENVIAR `datos` en JSON con un POST:
 //        opcionesPOST({ id: 7 }) → { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"id":7}' }
 export function opcionesPOST(datos) {
-  throw new Error("Sin hacer");
+  
 }
 
 // ✍️ TU TURNO ─────────────────────────────────────────────────────────────────
