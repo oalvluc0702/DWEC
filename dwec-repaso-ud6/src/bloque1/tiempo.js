@@ -35,5 +35,14 @@ export function programarAvisos(avisos) {
 //        - cancelar(): para el temporizador (clearTimeout) y la promesa se RECHAZA con new Error("Cancelado").
 //          Si ya se había cumplido, cancelar() no hace nada.
 export function cancelable(ms, valor) {
-  
+  let cancelar;
+  const promesa = new Promise((resolve, reject) =>{
+    const id = setTimeout(() => resolve(valor),ms);
+    cancelar = () =>
+    {
+      clearTimeout(id)
+      reject(new Error("Cancelado"))
+    }
+  })
+  return {promesa, cancelar}
 }
