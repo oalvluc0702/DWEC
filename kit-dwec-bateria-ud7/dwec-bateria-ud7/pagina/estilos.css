@@ -1,0 +1,24 @@
+/* La página de la batería y el aspecto de los componentes de los ejercicios. No hace falta tocarlo. */
+:root { --rojo: #ea4335; --texto: #1f2937; --suave: #6b7280; --borde: #e5e7eb; --fondo: #f9fafb; font-family: system-ui, sans-serif; color: var(--texto); }
+body { margin: 0; background: var(--fondo); }
+.bateria > header { background: var(--rojo); color: white; padding: .8rem 1.5rem; }
+.bateria > header h1 { margin: 0 0 .5rem; font-size: 1.3rem; }
+.bateria > header nav { display: flex; flex-wrap: wrap; gap: .3rem; }
+.bateria > header nav button { background: #ffffff26; color: white; border: 1px solid #ffffff66; border-radius: .4rem; padding: .3rem .7rem; cursor: pointer; font: inherit; }
+.bateria > header nav button.activo { background: white; color: var(--rojo); font-weight: 700; }
+.bateria main { padding: 1rem 1.5rem; display: grid; gap: 1rem; max-width: 60rem; }
+.pieza { background: white; border: 1px solid var(--borde); border-radius: .6rem; padding: .8rem 1rem; }
+.pieza h2 { margin: 0 0 .4rem; font-size: 1rem; font-family: ui-monospace, monospace; }
+.pieza .nota { margin: 0 0 .5rem; color: var(--suave); font-size: .9rem; }
+.escenario { border: 1px dashed var(--borde); border-radius: .4rem; padding: .6rem; }
+.pendiente { color: #92400e; background: #fef3c7; padding: .3rem .6rem; border-radius: .3rem; margin: 0; }
+.revienta { color: #991b1b; background: #fee2e2; padding: .5rem; border-radius: .3rem; margin: 0; white-space: pre-wrap; }
+/* Los componentes de la biblioteca */
+.tarjeta { border: 1px solid var(--borde); border-radius: .5rem; padding: .6rem .8rem; margin: .3rem 0; }
+.tarjeta h3 { margin: 0 0 .2rem; }
+.etiqueta { display: inline-block; font-size: .8rem; border-radius: 1rem; padding: 0 .6rem; background: #e5e7eb; }
+.etiqueta--verde { background: #dcfce7; } .etiqueta--rojo { background: #fee2e2; } .etiqueta--azul { background: #dbeafe; }
+.aviso { padding: .5rem .8rem; border-radius: .4rem; background: #dbeafe; } .aviso--error { background: #fee2e2; } .aviso--ok { background: #dcfce7; }
+.ok { color: #166534; font-weight: 600; } .no { color: #991b1b; font-weight: 600; } .novedad { background: #fef08a; padding: 0 .4rem; border-radius: .3rem; }
+.estanteria { border-left: 4px solid var(--rojo); padding-left: .8rem; margin: .5rem 0; }
+table { border-collapse: collapse; } th, td { border-bottom: 1px solid var(--borde); padding: .3rem .6rem; text-align: left; }
