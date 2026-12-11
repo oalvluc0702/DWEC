@@ -1,0 +1,35 @@
+# compose.yaml · el entorno de la Forja de héroes: Node, Vite, React y la API viven aquí dentro.
+# En tu ordenador no se instala nada.
+#
+#   docker compose run --rm web npm install   ← la primera vez (con internet)
+#   docker compose up                          ← la página en http://localhost:5173 y la API en http://localhost:3000
+#   docker compose run --rm web npm run lint   ← ESLint · «npm run formato» deja el código formateado
+services:
+  web:
+    image: node:22-alpine     # imagen oficial de Node.js 22
+    init: true                # para que Ctrl+C pare al momento
+    working_dir: /app
+    entrypoint: ["node", "docker/como-tu.mjs"]   # cada orden se ejecuta con TU usuario (el dueño de esta carpeta)
+    environment:
+      - TZ=Europe/Madrid
+      - npm_config_update_notifier=false
+    volumes:
+      - .:/app                # tu carpeta forja-heroes, dentro del contenedor
+    ports:
+      - "5173:5173"           # http://localhost:5173 → la página
+    command: ["npm", "run", "dev"]
+
+  # La API de prueba (json-server lee api/db.json). La usarás en el bloque C; mientras, arranca y no molesta.
+  api:
+    image: node:22-alpine
+    init: true
+    working_dir: /app
+    entrypoint: ["node", "docker/como-tu.mjs"]
+    environment:
+      - TZ=Europe/Madrid
+      - npm_config_update_notifier=false
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"           # http://localhost:3000/heroes → la API
+    command: ["npm", "run", "api"]

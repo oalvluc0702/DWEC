@@ -1,0 +1,7 @@
+{
+  "heroes": [
+    { "id": "1", "nombre": "Brenna", "clase": "Guerrero", "nivel": 3, "socio": "ROL-001" },
+    { "id": "2", "nombre": "Elarion", "clase": "Mago", "nivel": 1, "socio": "ROL-002" },
+    { "id": "3", "nombre": "Kira", "clase": "Pícaro", "nivel": 10, "socio": "ROL-003" }
+  ]
+}

@@ -1,0 +1,198 @@
+/* Forja de héroes · el aspecto de la página: pergamino, cuero y tinta. Solo hay que copiarlo. */
+:root {
+  --pergamino: #f3e3c3;
+  --papel: #fdf6e6;
+  --tinta: #2b1d12;
+  --cuero: #3d2516;
+  --oro: #d9a93f;
+  --vino: #7d1f1f;
+  --borde: #a8834e;
+}
+
+body {
+  margin: 0;
+  color: var(--tinta);
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 20% 10%, #fbf1da 0, transparent 45%),
+    radial-gradient(circle at 80% 90%, #e9d3a6 0, transparent 50%),
+    var(--pergamino);
+}
+
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+h1 {
+  margin: 0 -1rem 1.5rem;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--oro);
+  background: linear-gradient(#4a2c1a, var(--cuero));
+  border-bottom: 4px double var(--oro);
+  border-radius: 0 0 0.8rem 0.8rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+}
+
+h2 {
+  color: var(--vino);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--borde);
+  padding-bottom: 0.2rem;
+}
+
+h2::before {
+  content: "❖ ";
+  color: var(--oro);
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+/* Las tarjetas: cada héroe, una ficha de personaje */
+.lista-heroes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--papel);
+  border: 3px double var(--borde);
+  border-radius: 0.4rem;
+  box-shadow: 0 3px 8px rgb(61 37 22 / 0.25);
+}
+
+.tarjeta::after {
+  content: "⚔";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  color: var(--borde);
+  font-size: 1.3rem;
+}
+
+.tarjeta h3 {
+  margin: 0;
+  color: var(--vino);
+  font-size: 1.3rem;
+}
+
+.tarjeta p {
+  margin: 0;
+}
+
+.maximo {
+  justify-self: start;
+  padding: 0.1rem 0.6rem;
+  color: var(--cuero);
+  background: var(--oro);
+  border-radius: 1rem;
+  font-weight: bold;
+}
+
+/* Botones: lacre rojo */
+button {
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  color: var(--papel);
+  background: var(--vino);
+  border: 1px solid #4d1010;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #9a2a2a;
+}
+
+/* Los botones que van después del primero en la tarjeta (Ver ficha, Retirar…) son secundarios */
+.tarjeta > button ~ button {
+  color: var(--vino);
+  background: transparent;
+  border-color: var(--borde);
+}
+
+.tarjeta > button ~ button:hover {
+  background: #f1e2c2;
+}
+
+/* ⭐ Reto: la barra de filtros y el filtro elegido (aria-pressed) */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+button[aria-pressed="true"] {
+  color: var(--cuero);
+  background: var(--oro);
+  border-color: var(--cuero);
+}
+
+button:disabled {
+  color: #6b5b4a;
+  background: #cbbba0;
+  border-color: #a8987d;
+  cursor: not-allowed;
+}
+
+/* Formularios */
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 26rem;
+  padding: 1rem;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 0.4rem;
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+select {
+  padding: 0.4rem;
+  font: inherit;
+  color: var(--tinta);
+  background: #fffdf7;
+  border: 1px solid var(--borde);
+  border-radius: 0.3rem;
+}
+
+.error {
+  color: #a3171b;
+  font-weight: bold;
+}
+
+.error::before {
+  content: "☠ ";
+}
+
+/* La ficha en una ventana */
+dialog {
+  max-width: 22rem;
+  background: var(--papel);
+  border: 3px double var(--borde);
+  border-radius: 0.5rem;
+}
+
+dialog::backdrop {
+  background: rgb(43 29 18 / 0.6);
+}
